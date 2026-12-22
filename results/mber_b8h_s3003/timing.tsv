@@ -1,0 +1,2 @@
+run_id	stage	start_iso	end_iso	start_epoch	end_epoch	wall_s	exit_code	max_rss_kb
+mber_b8h_s3003	mber	2026-12-18T08:20:18+01:00	2026-12-18T16:20:19+01:00	1797578418.963999603	1797607219.417563540	28800.454	124	14660372

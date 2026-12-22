@@ -1,0 +1,5 @@
+# Workflows benchmarked, at the exact commits used. Columns: directory under tools/, git URL, commit, local patch
+# (applied with `git apply` after checkout; "-" = none). Read by setup/fetch_tools.sh.
+mber-open	https://github.com/manifoldbio/mber-open.git	031d54fbb3533b06df27805061b2d05587a0dc06	env/mber_commit_and_patches.diff
+RFantibody	https://github.com/RosettaCommons/RFantibody.git	efe4b9040f051edc229e9318ead586ff76236c9b	env/rfantibody_patches.diff
+boltzgen	https://github.com/HannesStark/boltzgen.git	28419560bb0edb17f5731de9942218f32e8f0cf2	-

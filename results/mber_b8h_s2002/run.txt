@@ -1,0 +1,8 @@
+run_id=mber_b8h_s2002
+start=2026-12-18T00:20:16+01:00
+end=2026-12-18T08:20:17+01:00
+seed=2002
+budget_h=8
+budget_reached=1
+max_traj=10000
+num_accepted=1000000

@@ -1,0 +1,65 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite the article below."
+title: "Runtime benchmark of de novo nanobody (VHH) design workflows: BoltzGen, mBER, RFantibody"
+type: software
+license: MIT
+repository-code: "https://github.com/NaturalAntibody/sdab-runtime-benchmark"
+authors: &authors
+  - given-names: Jakub
+    family-names: Bednarek
+    affiliation: NaturalAntibody
+  - given-names: Konrad
+    family-names: Wójtowicz
+    affiliation: NaturalAntibody
+  - given-names: Bartosz
+    family-names: Janusz
+    affiliation: NaturalAntibody
+  - given-names: Weronika
+    family-names: Bielska
+    affiliation: "NaturalAntibody; Medical University of Łódź"
+  - given-names: Igor
+    family-names: Jaszczyszyn
+    affiliation: "NaturalAntibody; Medical University of Warsaw"
+  - given-names: Paweł
+    family-names: Dudzic
+    affiliation: NaturalAntibody
+  - given-names: Sonia
+    family-names: Wróbel
+    affiliation: NaturalAntibody
+  - given-names: Tomasz
+    family-names: Gawłowski
+    affiliation: NaturalAntibody
+  - given-names: Rebecca
+    family-names: Croasdale-Wood
+    affiliation: "Biologics Engineering, AstraZeneca"
+  - given-names: Roberto
+    family-names: Spreafico
+    affiliation: "Biologics Engineering, AstraZeneca"
+  - given-names: Yu
+    family-names: Qiu
+    affiliation: "Biologics Engineering, AstraZeneca"
+  - given-names: Simon
+    family-names: Chell
+    affiliation: "Biologics Engineering, AstraZeneca"
+  - given-names: Jared
+    family-names: Adolf-Bryfogle
+    affiliation: "Janssen Pharmaceuticals"
+  - given-names: Zachary
+    family-names: Fox
+    affiliation: "Janssen Pharmaceuticals"
+  - given-names: Victor
+    family-names: Greiff
+    affiliation: "University of Oslo and Oslo University Hospital; Imprint Labs"
+  - given-names: Sandeep
+    family-names: Kumar
+    affiliation: "NaturalAntibody; Ohio University"
+  - given-names: Konrad
+    family-names: Krawczyk
+    affiliation: NaturalAntibody
+preferred-citation:
+  type: article
+  title: "From Emerging Methods to a Common Protocol for De Novo sdAb Design Evaluation"
+  journal: mAbs
+  status: submitted
+  year: 2027
+  authors: *authors

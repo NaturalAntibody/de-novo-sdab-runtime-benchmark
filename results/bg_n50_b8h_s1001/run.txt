@@ -1,0 +1,13 @@
+run_id=bg_n50_b8h_s1001
+start=2026-12-18T00:20:16+01:00
+end=2026-12-18T08:14:28+01:00
+seed=1001
+budget_h=8
+budget_reached=1
+chunks=26
+elapsed_s=28446
+last_chunk_s=1089
+num_designs=50
+budget=10
+mode=timed
+boltzgen=0.3.2

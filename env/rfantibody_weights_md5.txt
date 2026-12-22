@@ -1,0 +1,3 @@
+91d54c97a68bf551114f8c74c785e90f  weights/ProteinMPNN_v48_noise_0.2.pt
+7c230a10e6e5243aea81c32b8ed40193  weights/RF2_ab.pt
+5614b1fc623b9cbc7e18190d0c2dc131  weights/RFdiffusion_Ab.pt

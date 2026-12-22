@@ -1,0 +1,20 @@
+# Environment for analysis/ (notebook, figures, exports): `uv run --project analysis <command>` from the repository
+# root creates it from analysis/uv.lock. Separate from the mBER environment, which pins matplotlib 3.8 for ColabDesign.
+[project]
+name = "sdab-runtime-analysis"
+version = "1.0.0"
+requires-python = "==3.13.*"
+dependencies = [
+    "matplotlib==3.11.2",
+    "pandas==3.1.2",
+    "numpy==2.5.5",
+    "nbformat",
+    "nbconvert",
+    "ipykernel",
+    "biopython",
+    "pyyaml",
+    "seaborn==0.13.2",
+]
+
+[tool.uv]
+package = false

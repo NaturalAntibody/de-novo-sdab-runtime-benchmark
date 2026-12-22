@@ -1,0 +1,54 @@
+# Local patches to RosettaCommons/RFantibody efe4b90 (2026-12-15).
+# RF2 weights-path fix: not needed (CLI passes weights/RF2_ab.pt).
+# Seed patch: RFAB_RUN_SEED env var -> RFdiffusion --deterministic seeds S*100000+i_des; ProteinMPNN -deterministic seed S (default 42). Unset = upstream.
+diff --git a/scripts/proteinmpnn_interface_design.py b/scripts/proteinmpnn_interface_design.py
+index c6fcb19..f096df5 100755
+--- a/scripts/proteinmpnn_interface_design.py
++++ b/scripts/proteinmpnn_interface_design.py
+@@ -62,12 +62,14 @@ args = parser.parse_args(sys.argv[1:])
+ 
+ # Set up deterministic mode if requested
+ if args.deterministic:
+-    print("Setting up deterministic mode with fixed seeds")
++    # [rerun_experiments patch] RFAB_RUN_SEED overrides the fixed seed 42 (unset -> upstream behaviour).
++    _seed = int(os.environ.get('RFAB_RUN_SEED', '42'))
++    print(f"Setting up deterministic mode with fixed seeds (seed={_seed})")
+     # Set fixed seeds for reproducibility
+-    random.seed(42)
+-    np.random.seed(42)
+-    torch.manual_seed(42)
+-    torch.cuda.manual_seed_all(42)
++    random.seed(_seed)
++    np.random.seed(_seed)
++    torch.manual_seed(_seed)
++    torch.cuda.manual_seed_all(_seed)
+     
+     # Enable deterministic behavior
+     torch.backends.cudnn.deterministic = True
+diff --git a/scripts/rfdiffusion_inference.py b/scripts/rfdiffusion_inference.py
+index 964e87b..cc75185 100644
+--- a/scripts/rfdiffusion_inference.py
++++ b/scripts/rfdiffusion_inference.py
+@@ -44,8 +44,11 @@ def make_deterministic(seed=0):
+ @hydra.main(version_base=None, config_path='config/inference', config_name='base')
+ def main(conf: HydraConfig) -> None:
+     log = logging.getLogger(__name__)
++    # [rerun_experiments patch] run-level seed offset for --deterministic: RFAB_RUN_SEED=S -> seeds S*100000 + i_des.
++    # Unset -> upstream behaviour (seed = i_des).
++    seed_offset = int(os.environ.get('RFAB_RUN_SEED', '0')) * 100000
+     if conf.inference.deterministic:
+-        make_deterministic()
++        make_deterministic(seed_offset)
+ 
+     # Handle --no-trajectory flag (convenience alias for write_trajectory=False)
+     if conf.inference.no_trajectory:
+@@ -118,7 +121,8 @@ def main(conf: HydraConfig) -> None:
+ 
+     for i_des in range(design_startnum, design_startnum + sampler.inf_conf.num_designs):
+         if conf.inference.deterministic:
+-            make_deterministic(i_des)
++            make_deterministic(seed_offset + i_des)
++            log.info(f'Deterministic seed for design {i_des}: {seed_offset + i_des}')
+ 
+         start_time = time.time()
+         out_prefix = f'{sampler.inf_conf.output_prefix}_{i_des}'

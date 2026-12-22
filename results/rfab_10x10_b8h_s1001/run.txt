@@ -1,0 +1,11 @@
+run_id=rfab_10x10_b8h_s1001
+start=2026-12-18T00:20:15+01:00
+end=2026-12-18T08:17:25+01:00
+seed=1001
+budget_h=8
+budget_reached=1
+chunks=24
+elapsed_s=28629
+last_chunk_s=1184
+layout=10x10
+hotspots=A56

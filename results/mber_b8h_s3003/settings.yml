@@ -1,0 +1,15 @@
+# mBER benchmark settings (docs/protocol.md §3). Same as the repo example (= paper run) except the target file is
+# inputs/pdl1_cropped.pdb (identical coordinates). <repo>/outputs/mber_b8h_s3003/1000000/10000 are filled in by scripts/run/mber.sh.
+output:
+  dir: <repo>/outputs/mber_b8h_s3003
+target:
+  pdb: <repo>/inputs/pdl1_cropped.pdb
+  name: PDL1
+  chains: "A"
+  hotspots: ["A56"]
+stopping:
+  num_accepted: 1000000
+  max_trajectories: 10000
+filters:
+  min_iptm: 0.75
+  min_plddt: 0.70

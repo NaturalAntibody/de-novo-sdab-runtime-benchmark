@@ -1,0 +1,122 @@
+031d54fbb3533b06df27805061b2d05587a0dc06
+diff --git a/README.md b/README.md
+index 02da03d..520a901 100644
+--- a/README.md
++++ b/README.md
+@@ -50,6 +50,12 @@ pip install -e protocols
+ bash download_weights.sh
+ ```
+ 
++Notes:
++- Run `conda env create` from the repository root (the env installs mber with `-e .`).
++- `environment.yml` pins `setuptools<70` (needed by `pdbfixer`); `requirements.txt` pins `numpy<2`. Do not upgrade them.
++- Weights are stored in `~/.mber` by default (`bash download_weights.sh <target_dir>` to change it). ESM2 is also fetched from HuggingFace on first run, so the first run needs internet access.
++- Verify the install: `conda activate mber && which mber-vhh && mber-vhh --help`.
++
+ ### Docker
+ 
+ For containerized usage with GPU support, see the [Docker guide](./docker/README.md).
+@@ -58,7 +64,25 @@ For containerized usage with GPU support, see the [Docker guide](./docker/README
+ 
+ ## Quick Start: VHH Binder Design CLI tool
+ 
+-We provide the `mber-vhh` command-line interface for VHH (nanobody) binder design:
++We provide the `mber-vhh` command-line interface for VHH (nanobody) binder design.
++
++### 1. Activate the environment and go to the repository root
++
++```bash
++cd mber-open
++conda activate mber          # if `conda activate` fails: eval "$(~/miniforge3/bin/conda shell.bash hook)"  (use shell.zsh for zsh)
++which mber-vhh               # should point into .../envs/mber/bin/
++```
++
++### 2. (Optional) Pick a GPU
++
++mber uses `cuda:0` by default. Check which GPUs are free with `nvidia-smi`, then select one for the command (or `export` it for the whole shell):
++
++```bash
++export CUDA_VISIBLE_DEVICES=2
++```
++
++### 3. Run
+ 
+ ```bash
+ # Run with an example settings file
+@@ -75,6 +99,29 @@ mber-vhh \
+ mber-vhh --interactive
+ ```
+ 
++A run finishes once `stopping.num_accepted` designs are accepted (default 100), which can take hours. Stop it earlier with `Ctrl+C`. Progress lines (`<step> models [...] plddt ... i_ptm ...`) appear on the console; accepted designs are written to `<output-dir>/accepted.csv`. If `<output-dir>` already contains results, the run continues towards the target (`existing=` in the start-up line).
++
++### Long runs in the background
++
++Use `tmux` so the run survives a lost SSH connection:
++
++```bash
++tmux new -s mber             # reattach later with: tmux a -t mber
++conda activate mber && mber-vhh --settings <settings.yml>
++# detach with Ctrl+b then d
++```
++
++### Measuring run time
++
++`time` writes its report to stderr, after the logs, so keep stdout and stderr in separate files (zsh/bash):
++
++```bash
++(time mber-vhh --settings ./protocols/src/mber_protocols/stable/VHH_binder_design/examples/vhh_settings_example.yml) > mber_logs.txt 2> mber_elapsed.txt
++tail -n 4 mber_elapsed.txt   # real / user / sys
++```
++
++Follow progress with `tail -f mber_logs.txt` and GPU usage with `nvidia-smi -l 1`. Note that `mber_elapsed.txt` also contains HuggingFace HTTP and weight-loading progress noise (`grep -a -v HTTP mber_elapsed.txt` hides the HTTP lines).
++
+ See [VHH_CLI.md](./protocols/src/mber_protocols/stable/VHH_binder_design/VHH_CLI.md) for complete documentation on the CLI, including all available options and settings file format.
+ 
+ ## Quick Start: VHH Binder Design Notebooks
+diff --git a/environment.yml b/environment.yml
+index 2b0c055..ed2ddca 100644
+--- a/environment.yml
++++ b/environment.yml
+@@ -11,4 +11,5 @@ dependencies:
+   - anarci
+   - ffmpeg
+   - pip:
++    - setuptools<70  # Required for pkg_resources compatibility with pdbfixer
+     - -e . --index-url https://download.pytorch.org/whl/cu128 # mBER has been tested on CUDA 12.8, but should work on older versions with certain hardware.
+\ No newline at end of file
+diff --git a/notebooks/template_trajectory_evaluation_example_PDL1.ipynb b/notebooks/template_trajectory_evaluation_example_PDL1.ipynb
+index 5dca357..5f0aa02 100644
+--- a/notebooks/template_trajectory_evaluation_example_PDL1.ipynb
++++ b/notebooks/template_trajectory_evaluation_example_PDL1.ipynb
+@@ -9984,7 +9984,7 @@
+  ],
+  "metadata": {
+   "kernelspec": {
+-   "display_name": "mber-open",
++   "display_name": "mber-wgpQjWGT-py3.11",
+    "language": "python",
+    "name": "python3"
+   },
+diff --git a/requirements.txt b/requirements.txt
+index 5883bed..e7c008c 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -17,6 +17,9 @@ ablang2
+ # ImmuneBuilder (openmm, pdbfixer, anarci in conda env)
+ ImmuneBuilder
+ 
++# setuptools constraint for pkg_resources compatibility with pdbfixer
++setuptools<70
++
+ # extra MD requirements
+ freesasa
+ mdtraj
+@@ -30,7 +33,7 @@ biotite
+ # general requirements
+ logomaker
+ matplotlib
+-numpy
++numpy<2
+ pandas
+ pyarrow
+ boto3

@@ -1,0 +1,21 @@
+# BoltzGen design spec: VHH against PD-L1 (docs/protocol.md §3). Protocol: nanobody-anything.
+# Target: inputs/pdl1_cropped.pdb (5JDS chain A, author residues 18-132, no SEQRES).
+# BoltzGen uses 1-based SEQUENCE indices, not author numbering: author A56 (Tyr) = index 39 (56 - 18 + 1).
+# Paths are relative to this file (BoltzGen resolves them from the YAML's directory).
+# Scaffolds: the 4 default nanobody scaffolds named in the plan / BoltzGen paper (repo example hard_targets/*nano.yaml).
+entities:
+  - file:
+      path: pdl1_cropped.pdb
+      include:
+        - chain:
+            id: A
+      binding_types:
+        - chain:
+            id: A
+            binding: 39
+  - file:
+      path:
+        - ../tools/boltzgen/example/nanobody_scaffolds/7eow.yaml
+        - ../tools/boltzgen/example/nanobody_scaffolds/7xl0.yaml
+        - ../tools/boltzgen/example/nanobody_scaffolds/8coh.yaml
+        - ../tools/boltzgen/example/nanobody_scaffolds/8z8v.yaml

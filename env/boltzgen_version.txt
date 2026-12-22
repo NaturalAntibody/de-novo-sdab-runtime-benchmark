@@ -1,0 +1,10 @@
+Name: boltzgen
+Version: 0.3.2
+Summary: Protein design
+Home-page: 
+Author: 
+Author-email: 
+License: 
+Location: <home>/miniconda3/envs/bg/lib/python3.12/site-packages
+Requires: biopython, biotite, cuequivariance_ops_cu12, cuequivariance_ops_torch_cu12, cuequivariance_torch, edit_distance, einops, einx, gemmi, huggingface_hub, hydra-core, hydride, logomaker, mashumaro, matplotlib, numba, numpy, nvidia-ml-py, pandas, pdbeccdutils, pydssp, pytorch-lightning, rdkit, scikit-learn, torch
+Required-by: 

@@ -1,0 +1,1 @@
+samples=28791 peak_mem_mib=42239 mean_util_pct=45.1
