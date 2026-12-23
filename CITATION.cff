@@ -3,7 +3,7 @@ message: "If you use this benchmark, please cite the article below."
 title: "Runtime benchmark of de novo nanobody (VHH) design workflows: BoltzGen, mBER, RFantibody"
 type: software
 license: MIT
-repository-code: "https://github.com/NaturalAntibody/sdab-runtime-benchmark"
+repository-code: "https://github.com/NaturalAntibody/de-novo-sdab-runtime-benchmark"
 authors: &authors
   - given-names: Jakub
     family-names: Bednarek
