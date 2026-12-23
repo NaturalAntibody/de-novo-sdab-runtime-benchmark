@@ -1,6 +1,6 @@
 #!/bin/bash
 # Install BoltzGen 0.3.2 into the conda env $BG_ENV (env/site.env; default bg) with the exact package versions of the
-# benchmark, download its weights to $BENCH_CACHE and validate the design spec.
+# benchmark, download its weights to $BENCH_CACHE, check them and validate the design spec.
 # Usage (from the repository root, after setup/fetch_tools.sh): bash setup/install_boltzgen.sh    (~10 min + ~8 GB)
 set -euo pipefail
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd); cd "$ROOT"
@@ -19,6 +19,9 @@ pip install -r env/boltzgen_pip_freeze.txt
 source env/boltzgen_runtime.env
 mkdir -p "$BOLTZGEN_CACHE" "$HF_HOME" "$UV_CACHE_DIR"
 boltzgen download all --cache "$BOLTZGEN_CACHE"
+# the paths name the Hugging Face revisions the benchmark used: a newer upstream revision fails the check too
+(cd "$BOLTZGEN_CACHE" && sha256sum --quiet -c "$ROOT/env/boltzgen_weights_sha256.txt") || { echo "ERROR: BoltzGen weight checksums"; exit 1; }
+echo "BoltzGen weights: checksums OK"
 CHK=$(mktemp -d)
 CUDA_VISIBLE_DEVICES="" boltzgen check inputs/boltzgen_pdl1_vhh.yaml --output "$CHK" --cache "$BOLTZGEN_CACHE" > "$CHK/check.log" 2>&1
 # the binding site must be TYR at sequence index 39 (= author residue Tyr56 of inputs/pdl1_cropped.pdb); mmCIF atom_site

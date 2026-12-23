@@ -26,7 +26,7 @@ versions are in `env/`. Needs git, conda, [uv](https://docs.astral.sh/uv/), wget
 bash setup/fetch_tools.sh          # clone the three workflows at the pinned commits, apply the local patches
 bash setup/install_rfantibody.sh   # uv env from env/rfantibody_uv.lock; weights -> tools/RFantibody/weights (checksummed)
 bash setup/install_mber.sh         # conda env $MBER_ENV from env/mber_conda_env.yml; weights -> ~/.mber (checksummed)
-bash setup/install_boltzgen.sh     # conda env $BG_ENV from env/boltzgen_pip_freeze.txt; weights -> $BENCH_CACHE
+bash setup/install_boltzgen.sh     # conda env $BG_ENV from env/boltzgen_pip_freeze.txt; weights -> $BENCH_CACHE (checksummed)
 ```
 
 What the scripts do, and why:

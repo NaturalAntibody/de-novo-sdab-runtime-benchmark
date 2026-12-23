@@ -6,7 +6,7 @@ None of these is redistributed here; `docs/reproduce.md` fetches them at the pin
 |---|---|---|---|---|
 | mBER | https://github.com/manifoldbio/mber-open | commit `031d54fbb3533b06df27805061b2d05587a0dc06` + environment pins (`env/mber_commit_and_patches.diff`) | MIT | AlphaFold-Multimer parameters, NanoBodyBuilder2, ESM2 650M, fetched by mBER's `download_weights.sh`; each under its own licence (checksums: `env/mber_weights_md5.txt`) |
 | RFantibody | https://github.com/RosettaCommons/RFantibody | commit `efe4b9040f051edc229e9318ead586ff76236c9b` + run-level seed patch (`env/rfantibody_patches.diff`) | MIT | RFdiffusion (antibody), ProteinMPNN, RoseTTAFold2 (antibody), fetched by `include/download_weights.sh` (checksums: `env/rfantibody_weights_md5.txt`) |
-| BoltzGen | https://pypi.org/project/boltzgen/ (https://github.com/HannesStark/boltzgen) | 0.3.2 (repository commit in `env/boltzgen_repo_commit.txt`, used for the nanobody scaffold files) | MIT | BoltzGen design and inverse-folding models and Boltz-2 (`boltzgen download all`), each under its own licence |
+| BoltzGen | https://pypi.org/project/boltzgen/ (https://github.com/HannesStark/boltzgen) | 0.3.2 (repository commit in `env/boltzgen_repo_commit.txt`, used for the nanobody scaffold files) | MIT | BoltzGen design and inverse-folding models and Boltz-2 (`boltzgen download all`), each under its own licence (checksums: `env/boltzgen_weights_sha256.txt`) |
 
 Bundled for the figures: the DM Sans font (`analysis/fonts/`, SIL Open Font Licence 1.1, `OFL.txt`).
 
