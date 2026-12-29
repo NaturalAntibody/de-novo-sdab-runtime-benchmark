@@ -42,10 +42,14 @@ resource measurements under stated settings, not a ranking of methods, and say n
 | `analysis/` | Loaders (`bench_data.py`) and the executed notebook (`benchmark_report.ipynb`); Figures S1 and S2 of the manuscript in seaborn's default style (`figure_s1.py`, `figure_s2.py` → `figures/Figure_S*.png/.pdf`; same data and content as the manuscript's versions) and their data (`export_stage_times.py`, `export_cumulative.py` → `figures/*.csv`); BoltzGen scaffold table (`boltzgen_scaffolds.py`); their plot style (`plot_style.py`, `fonts/`); environment (`pyproject.toml`, `uv.lock`) |
 | `results/<run_id>/` | Per run: timing, events, GPU trace, run parameters (`run.txt`), consistency check, per-unit tables, every generated design with its filter metrics (`designs.tsv`). Structures and console logs are not included (a rerun regenerates them) |
 
+## Requirements
+
+- `conda` and `uv`: both installed as executables and on `PATH` (check: `conda --version && uv --version`).
+
 ## Quick start
 
 ```bash
-# 0. edit env/site.env (conda location, cache directory)
+# 0. edit env/site.env if needed (environment names, cache directory)
 bash setup/fetch_tools.sh && bash setup/install_rfantibody.sh && bash setup/install_mber.sh && bash setup/install_boltzgen.sh   # step 1
 CUDA_VISIBLE_DEVICES=0 bash scripts/run/dryruns.sh          # step 2: one unit per workflow (~20 min)
 bash scripts/run/production.sh                              # step 3: prints the 9 runs (8 GPU-h each); run each with CUDA_VISIBLE_DEVICES=<gpu>

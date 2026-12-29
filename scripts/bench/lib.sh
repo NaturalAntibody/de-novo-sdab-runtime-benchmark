@@ -14,6 +14,9 @@
 #   gpu_summary.txt    peak memory, mean utilization
 # GPU: the first device in CUDA_VISIBLE_DEVICES, which must be set (one GPU per run).
 
+# timings are written and parsed with "." as the decimal separator, whatever the user's locale
+export LC_NUMERIC=C
+
 BENCH_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 
 _bench_gpu_index() {

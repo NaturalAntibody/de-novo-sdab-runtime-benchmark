@@ -14,7 +14,7 @@ Run every command from the repository root.
 
 ## 0. Site settings
 
-Edit `env/site.env`: `CONDA_SH` (conda's `etc/profile.d/conda.sh`), `MBER_ENV` and `BG_ENV` (conda environment names, default `mber` and `bg`; the install scripts refuse to replace an environment that already exists, e.g. one from mBER's own instructions, which is also called `mber`), `BENCH_CACHE` (weights and caches, outside the
+Edit `env/site.env`: `CONDA_EXE` (conda executable; only needed if `conda` is not on `PATH`), `MBER_ENV` and `BG_ENV` (conda environment names, default `mber` and `bg`; the install scripts refuse to replace an environment that already exists, e.g. one from mBER's own instructions, which is also called `mber`), `BENCH_CACHE` (weights and caches, outside the
 repository).
 
 ## 1. Install
@@ -35,7 +35,7 @@ What the scripts do, and why:
   mBER itself is installed from the clone without dependencies. The weight script must run inside the environment
   (ESM2 is fetched with `transformers`); `env/mber_runtime.env` sets `HF_HUB_OFFLINE=1` for the timed runs.
 - **RFantibody** (commit `efe4b90` + seed patch `env/rfantibody_patches.diff`): `uv sync --frozen` from the benchmark's
-  lock file. The weight script also fetches one Zenodo file the benchmark does not use.
+  lock file. The install script fetches the three weight files the benchmark uses, from files.ipd.uw.edu or, for RFdiffusion_Ab and ProteinMPNN, a checksummed mirror; `RF2_AB_URL` adds a source for RF2_ab.
 - **BoltzGen** (0.3.2 from PyPI, environment `env/boltzgen_pip_freeze.txt`; conda record `env/bg_conda_env.yml`): the
   clone only provides the nanobody scaffold files. Python 3.12.16 comes from conda-forge; our environment took the same
   version from Anaconda's `defaults` channel, which the scripts avoid (its terms of service restrict commercial use). The script validates the design spec: the binding site must be

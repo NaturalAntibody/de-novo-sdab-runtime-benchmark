@@ -12,7 +12,8 @@
 # At the end the environment's `pip freeze` is compared with env/mber_pip_freeze.txt.
 set -euo pipefail
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd); cd "$ROOT"
-source env/site.env; source "$CONDA_SH"
+source env/site.env
+CONDA_HOOK=$("$CONDA_EXE" shell.bash hook) || { echo "ERROR: cannot run conda ($CONDA_EXE); set CONDA_EXE (env/site.env)"; exit 2; }; eval "$CONDA_HOOK"
 T=tools/mber-open
 [ -d "$T" ] || { echo "run setup/fetch_tools.sh first"; exit 1; }
 W=$(mktemp -d)
