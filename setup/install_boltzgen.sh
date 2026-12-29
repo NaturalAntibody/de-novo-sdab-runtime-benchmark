@@ -4,7 +4,8 @@
 # Usage (from the repository root, after setup/fetch_tools.sh): bash setup/install_boltzgen.sh    (~10 min + ~8 GB)
 set -euo pipefail
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd); cd "$ROOT"
-source env/site.env; source "$CONDA_SH"
+source env/site.env
+CONDA_HOOK=$("$CONDA_EXE" shell.bash hook) || { echo "ERROR: cannot run conda ($CONDA_EXE); set CONDA_EXE (env/site.env)"; exit 2; }; eval "$CONDA_HOOK"
 [ -d tools/boltzgen ] || { echo "run setup/fetch_tools.sh first (the nanobody scaffold files come from the clone)"; exit 1; }
 # Python from conda-forge (the benchmark env took the same Python version from Anaconda's `defaults` channel, whose
 # terms of service must be accepted and restrict commercial use; env/bg_conda_env.yml); all packages come from pip.

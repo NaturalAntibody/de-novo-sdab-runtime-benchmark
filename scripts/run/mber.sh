@@ -12,7 +12,8 @@ ROOT=${BENCH_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}
 source "$ROOT/env/site.env"
 RUN_ID=${1:?run_id}; SEED=${2:?seed}; MAX_TRAJ=${3:-10000}; NUM_ACC=${4:-100}; BUDGET_H=${5:-}
 cd "$ROOT"
-source "$CONDA_SH"; conda activate "$MBER_ENV"
+CONDA_HOOK=$("$CONDA_EXE" shell.bash hook) || { echo "ERROR: cannot run conda ($CONDA_EXE); set CONDA_EXE (env/site.env)"; exit 2; }; eval "$CONDA_HOOK"
+conda activate "$MBER_ENV" || exit 2
 source env/mber_runtime.env
 export PYTHONHASHSEED=$SEED
 source scripts/bench/lib.sh

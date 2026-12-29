@@ -15,7 +15,8 @@ ROOT=${BENCH_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}
 source "$ROOT/env/site.env"
 RUN_ID=${1:?run_id}; SEED=${2:?seed}; N=${3:?num_designs}; BUDGET=${4:?budget}; MODE=${5:-timed}; BUDGET_H=${6:-}
 cd "$ROOT"
-source "$CONDA_SH"; conda activate "$BG_ENV"
+CONDA_HOOK=$("$CONDA_EXE" shell.bash hook) || { echo "ERROR: cannot run conda ($CONDA_EXE); set CONDA_EXE (env/site.env)"; exit 2; }; eval "$CONDA_HOOK"
+conda activate "$BG_ENV" || exit 2
 source env/boltzgen_runtime.env
 export BENCH_SEED=$SEED PYTHONPATH="$ROOT/scripts/bench/seed_site${PYTHONPATH:+:$PYTHONPATH}"
 OUT="$ROOT/outputs/$RUN_ID"
